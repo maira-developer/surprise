@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHAIKH SAHAB 💖</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  height:100vh;overflow:hidden;
+  display:flex;justify-content:center;align-items:center;
+  font-family:'Georgia',serif;
+  background:linear-gradient(-45deg,#0d0020,#2d0845,#6a0dad,#c2185b,#ff4081,#6a0dad);
+  background-size:600% 600%;
+  animation:bg 12s ease infinite;
+  color:#fff;
+}
+@keyframes bg{
+  0%{background-position:0 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0 50%}
+}
+
+/* Stars layer */
+.stars{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1px 1px at 10% 15%,rgba(255,255,255,.9),transparent),
+    radial-gradient(1px 1px at 25% 40%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1.5px 1.5px at 40% 10%,rgba(255,200,255,.8),transparent),
+    radial-gradient(1px 1px at 60% 25%,rgba(255,255,255,.9),transparent),
+    radial-gradient(1.5px 1.5px at 75% 55%,rgba(255,255,255,.6),transparent),
+    radial-gradient(1px 1px at 85% 20%,rgba(255,200,200,.8),transparent),
+    radial-gradient(1px 1px at 5% 70%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1.5px 1.5px at 90% 80%,rgba(200,200,255,.9),transparent),
+    radial-gradient(1px 1px at 50% 85%,rgba(255,255,200,.8),transparent),
+    radial-gradient(1px 1px at 20% 90%,rgba(255,255,255,.6),transparent),
+    radial-gradient(1px 1px at 70% 90%,rgba(255,200,255,.7),transparent),
+    radial-gradient(1.5px 1.5px at 35% 65%,rgba(255,255,255,.9),transparent);
+  animation:twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  0%{opacity:.7}100%{opacity:1}
+}
+
+/* Main card */
+.card{
+  padding:70px 100px;
+  border-radius:40px;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(20px);
+  border:1.5px solid rgba(255,150,200,.3);
+  box-shadow:
+    0 0 60px rgba(255,100,200,.25),
+    0 0 120px rgba(150,50,255,.15),
+    inset 0 0 40px rgba(255,255,255,.04);
+  text-align:center;
+  z-index:2;
+  position:relative;
+  cursor:pointer;
+  user-select:none;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.card:hover{
+  transform:scale(1.03);
+  box-shadow:
+    0 0 80px rgba(255,100,200,.4),
+    0 0 160px rgba(150,50,255,.2),
+    inset 0 0 50px rgba(255,255,255,.06);
+}
+h1{
+  font-size:clamp(3rem,8vw,6rem);
+  letter-spacing:10px;
+  background:linear-gradient(135deg,#fff 0%,#ffb3de 40%,#e879f9 70%,#fff 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:float 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px rgba(255,150,255,.6));
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+.subtitle{
+  margin-top:14px;
+  font-size:1rem;
+  letter-spacing:4px;
+  color:rgba(255,200,230,.7);
+  animation:fadepulse 3s ease-in-out infinite;
+}
+@keyframes fadepulse{
+  0%,100%{opacity:.6}50%{opacity:1}
+}
+.click-hint{
+  margin-top:18px;
+  font-size:.75rem;
+  letter-spacing:2px;
+  color:rgba(255,180,220,.5);
+  animation:fadepulse 2s ease-in-out infinite;
+}
+
+/* Rising items */
+.item{
+  position:fixed;
+  animation:rise linear forwards;
+  pointer-events:none;
+  z-index:1;
+}
+@keyframes rise{
+  from{transform:translateY(110vh) rotate(0deg) scale(.8);opacity:0}
+  10%,90%{opacity:1}
+  to{transform:translateY(-20vh) rotate(360deg) scale(1.2);opacity:0}
+}
+
+/* Click hearts */
+.click-heart{
+  position:fixed;
+  font-size:32px;
+  pointer-events:none;
+  z-index:999;
+  animation:heartPop .9s ease forwards;
+  transform-origin:center;
+}
+@keyframes heartPop{
+  0%{transform:translate(-50%,-50%) scale(0) rotate(-20deg);opacity:1}
+  40%{transform:translate(-50%,-50%) scale(1.4) rotate(10deg);opacity:1}
+  70%{transform:translate(-50%,-150%) scale(1) rotate(-5deg);opacity:.8}
+  100%{transform:translate(-50%,-280%) scale(.6) rotate(0deg);opacity:0}
+}
+
+/* Glow cursor */
+#glow{
+  position:fixed;
+  width:280px;height:280px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(255,100,200,.12),transparent 70%);
+  transform:translate(-50%,-50%);
+  filter:blur(25px);
+  transition:left .05s,top .05s;
+  z-index:0;
+}
+
+/* Sparkle trail */
+.sparkle-trail{
+  position:fixed;
+  font-size:14px;
+  pointer-events:none;
+  z-index:998;
+  animation:sparkFade .8s ease forwards;
+}
+@keyframes sparkFade{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(0) translateY(-30px)}
+}
+
+/* Decorative ring */
+.card::before{
+  content:'';
+  position:absolute;inset:-2px;
+  border-radius:42px;
+  background:linear-gradient(135deg,rgba(255,150,200,.4),transparent 40%,rgba(150,50,255,.4) 80%,transparent);
+  z-index:-1;
+  animation:ring 6s linear infinite;
+}
+@keyframes ring{
+  0%{filter:hue-rotate(0deg)}
+  100%{filter:hue-rotate(360deg)}
+}
+
+footer{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  letter-spacing:3px;font-size:.8rem;
+  color:rgba(255,200,230,.6);
+  z-index:10;
+}
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div id="glow"></div>
+
+<div class="card" id="mainCard">
+  <h1>SHAIKH SAHAB</h1>
+  <div class="subtitle">✨ &nbsp; سب سے پیارے &nbsp; ✨</div>
+  <div class="click-hint">tap karo — dil milenge 💖</div>
+</div>
+
+<footer>Made With ❤️</footer>
+
+<script>
+/* --- Floating items --- */
+function spawnItem(symbol, sizeMin, sizeMax, interval){
+  setInterval(()=>{
+    const e=document.createElement('div');
+    e.className='item';
+    e.textContent=symbol;
+    const size=sizeMin+Math.random()*(sizeMax-sizeMin);
+    e.style.left=Math.random()*100+'vw';
+    e.style.fontSize=size+'px';
+    const dur=9+Math.random()*9;
+    e.style.animationDuration=dur+'s';
+    e.style.opacity=0;
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),(dur+1)*1000);
+  },interval);
+}
+
+/* Beautiful roses */
+spawnItem('🌹',22,46,600);
+/* Roses open */
+spawnItem('🌸',18,38,900);
+/* Pink flowers */
+spawnItem('💐',20,36,1200);
+/* Butterflies */
+spawnItem('🦋',26,48,800);
+/* White butterfly */
+spawnItem('🪷',18,34,1100);
+/* Stars */
+spawnItem('✨',10,22,200);
+spawnItem('⭐',10,18,400);
+/* Pink hearts floating */
+spawnItem('💕',16,28,1500);
+spawnItem('💫',12,22,350);
+
+/* --- Glow cursor --- */
+const glow=document.getElementById('glow');
+let sparkTimer=0;
+const sparkles=['✨','💫','⭐','🌟','💕'];
+
+document.addEventListener('mousemove',e=>{
+  glow.style.left=e.clientX+'px';
+  glow.style.top=e.clientY+'px';
+
+  /* Sparkle trail */
+  if(Date.now()-sparkTimer>120){
+    sparkTimer=Date.now();
+    const s=document.createElement('div');
+    s.className='sparkle-trail';
+    s.textContent=sparkles[Math.floor(Math.random()*sparkles.length)];
+    s.style.left=e.clientX+'px';
+    s.style.top=e.clientY+'px';
+    s.style.fontSize=(10+Math.random()*12)+'px';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),900);
+  }
+});
+
+/* --- Touch support for glow --- */
+document.addEventListener('touchmove',e=>{
+  const t=e.touches[0];
+  glow.style.left=t.clientX+'px';
+  glow.style.top=t.clientY+'px';
+},{passive:true});
+
+/* --- Click hearts on card --- */
+const hearts=['❤️','💖','💗','💓','💞','💝','🩷','💘'];
+
+function burstHearts(x,y,count=6){
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');
+      h.className='click-heart';
+      h.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+      /* Spread them slightly */
+      const offsetX=x+(Math.random()-.5)*60;
+      const offsetY=y+(Math.random()-.5)*40;
+      h.style.left=offsetX+'px';
+      h.style.top=offsetY+'px';
+      h.style.fontSize=(24+Math.random()*24)+'px';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),950);
+    },i*70);
+  }
+}
+
+/* Click / tap on card */
+const card=document.getElementById('mainCard');
+card.addEventListener('click',e=>{
+  burstHearts(e.clientX,e.clientY,8);
+});
+card.addEventListener('touchstart',e=>{
+  const t=e.touches[0];
+  burstHearts(t.clientX,t.clientY,8);
+},{passive:true});
+
+/* Also fire hearts on every mouse click anywhere */
+document.addEventListener('click',e=>{
+  if(e.target===card||card.contains(e.target)) return; /* already handled */
+  burstHearts(e.clientX,e.clientY,4);
+});
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0];
+  const el=document.elementFromPoint(t.clientX,t.clientY);
+  if(card.contains(el)) return;
+  burstHearts(t.clientX,t.clientY,4);
+},{passive:true});
+</script>
+</body>
+</html>
